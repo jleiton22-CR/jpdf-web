@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../app/lang.js?v=2" data-here="ja" data-root="../../" data-langs="es,en,de,fr,it,pt,zh,ja,ko,nl,nb,da"></script>
+<title>J PDF ウェブ版：ブラウザで使える無料PDFツール</title>
+<meta name="description" content="ブラウザで使える無料PDFツール：編集、署名、結合、分割、圧縮、変換、保護、墨消しなど。ファイルは端末の外に出ません。">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jpdf.jglapps.com/ja/app/">
+<link rel="alternate" hreflang="es" href="https://jpdf.jglapps.com/es/app/">
+<link rel="alternate" hreflang="en" href="https://jpdf.jglapps.com/app/">
+<link rel="alternate" hreflang="de" href="https://jpdf.jglapps.com/de/app/">
+<link rel="alternate" hreflang="fr" href="https://jpdf.jglapps.com/fr/app/">
+<link rel="alternate" hreflang="it" href="https://jpdf.jglapps.com/it/app/">
+<link rel="alternate" hreflang="pt-BR" href="https://jpdf.jglapps.com/pt/app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jpdf.jglapps.com/zh/app/">
+<link rel="alternate" hreflang="ja" href="https://jpdf.jglapps.com/ja/app/">
+<link rel="alternate" hreflang="ko" href="https://jpdf.jglapps.com/ko/app/">
+<link rel="alternate" hreflang="nl" href="https://jpdf.jglapps.com/nl/app/">
+<link rel="alternate" hreflang="nb" href="https://jpdf.jglapps.com/nb/app/">
+<link rel="alternate" hreflang="da" href="https://jpdf.jglapps.com/da/app/">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../app/app.css">
+</head>
+<body>
+<div id="app" data-tool="select">
+<header class="bar">
+<a class="brand" href="../../"><img class="brand-icon" src="../../img/icon.png" alt="" width="24" height="24"><span>J PDF</span></a>
+<button type="button" class="b" id="side-toggle">ページ</button>
+<button type="button" class="b" id="tools-btn">ツール</button>
+<span class="name" id="name"></span>
+<select class="lang" id="lang" aria-label="Language"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt-BR">Português</option><option value="zh" lang="zh-Hans">中文</option><option value="ja" lang="ja" selected>日本語</option><option value="ko" lang="ko">한국어</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk</option><option value="da" lang="da">Dansk</option></select>
+<a class="b get" href="https://apps.apple.com/app/id6843211185" rel="noopener">アプリを入手</a>
+<button type="button" class="b " id="open">開く</button>
+<button type="button" class="b primary" id="save">保存</button>
+</header>
+<div class="bar tools" role="toolbar">
+<button type="button" class="b" data-tool="select" aria-pressed="false">移動</button><button type="button" class="b" data-tool="hl" aria-pressed="false">ハイライト</button><button type="button" class="b" data-tool="ink" aria-pressed="false">手書き</button><button type="button" class="b" data-tool="text" aria-pressed="false">テキスト</button><button type="button" class="b" data-tool="image" aria-pressed="false">画像</button><button type="button" class="b" data-tool="box" aria-pressed="false">枠</button><button type="button" class="b" data-tool="sign" aria-pressed="false">署名</button><button type="button" class="b" data-tool="redact" aria-pressed="false">墨消し</button><button type="button" class="b" data-tool="erase" aria-pressed="false">消しゴム</button>
+<span class="swatches" id="colors" hidden><button type="button" class="swatch" value="#1d1d1f" style="background:#1d1d1f" aria-label="色 1" aria-pressed="true"></button><button type="button" class="swatch" value="#1f4fd8" style="background:#1f4fd8" aria-label="色 2" aria-pressed="false"></button><button type="button" class="swatch" value="#d92d20" style="background:#d92d20" aria-label="色 3" aria-pressed="false"></button><button type="button" class="swatch" value="#15803d" style="background:#15803d" aria-label="色 4" aria-pressed="false"></button></span><span class="swatches" id="hl-colors" hidden><button type="button" class="swatch" value="#ffd60a" style="background:#ffd60a" aria-label="色 1" aria-pressed="true"></button><button type="button" class="swatch" value="#86efac" style="background:#86efac" aria-label="色 2" aria-pressed="false"></button><button type="button" class="swatch" value="#7dd3fc" style="background:#7dd3fc" aria-label="色 3" aria-pressed="false"></button><button type="button" class="swatch" value="#f9a8d4" style="background:#f9a8d4" aria-label="色 4" aria-pressed="false"></button></span>
+<span class="sep"></span>
+<button type="button" class="b " id="undo">元に戻す</button><button type="button" class="b " id="redo">やり直す</button>
+<span class="sep"></span>
+<button type="button" class="b " id="add">PDFを追加</button><button type="button" class="b" id="blank">白紙ページ</button>
+<span class="spacer"></span>
+<button type="button" class="b" id="zoom-out" aria-label="縮小">−</button>
+<button type="button" class="b" id="zoom-in" aria-label="拡大">+</button>
+</div>
+<div class="banner" id="banner" role="status" hidden></div>
+<div class="work">
+<aside class="side" id="side" aria-label="ページ">
+<div class="side-actions"><button type="button" class="b " id="rotate">回転</button><button type="button" class="b " id="delete">削除</button><button type="button" class="b " id="up">上へ</button><button type="button" class="b " id="down">下へ</button><button type="button" class="b " id="extract">選択を抽出</button></div>
+<ol class="thumbs" id="thumbs"></ol>
+</aside>
+<main class="viewer" id="viewer">
+<div class="empty">
+<img src="../../img/icon.png" alt="" width="64" height="64">
+<h1>ブラウザで使えるPDFツール</h1>
+<p>編集、署名、結合、分割、圧縮、変換、保護など。無料、アカウント不要。 一度に4ファイル、20ページまで。それ以上はアプリをご利用ください。</p>
+<button type="button" class="btn" id="start">PDFを開いて編集</button>
+<a class="paypal" href="https://www.paypal.com/donate/?business=leiton%40live.com&amp;no_recurring=0&amp;item_name=J+PDF&amp;currency_code=USD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="#003087" d="M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z"/><path fill="#009cde" d="M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z"/></svg><span>PayPalで寄付</span></a>
+<p>またはページのどこかにドロップ。ツールを選ぶこともできます：</p>
+<p class="privacy">ファイルはアップロードされません。すべてこのタブ内で処理されます。</p>
+<div class="hub"><section><h2>整理</h2><div class="cards"><button type="button" class="card" data-open="merge"><b>PDFを結合</b><span>複数のPDFを好きな順番でまとめます。</span></button><button type="button" class="card" data-open="split"><b>PDFを分割</b><span>PDFを分けたり、ページ範囲を取り出したりします。</span></button><button type="button" class="card" data-open="organize"><b>ページを整理</b><span>並べ替え、回転、削除、白紙の追加。</span></button><button type="button" class="card" data-open="rotate"><b>PDFを回転</b><span>すべてのページを一度に回転します。</span></button></div></section><section><h2>最適化</h2><div class="cards"><button type="button" class="card" data-open="compress"><b>PDFを圧縮</b><span>スキャンや写真入りのPDFを軽くします。</span></button><button type="button" class="card" data-open="repair"><b>PDFを修復</b><span>うまく開けないファイルを作り直します。</span></button></div></section><section><h2>変換</h2><div class="cards"><button type="button" class="card" data-open="jpg2pdf"><b>画像をPDFに</b><span>JPGやPNG画像をPDFにします。</span></button><button type="button" class="card" data-open="scan"><b>スキャンしてPDFに</b><span>紙の書類をカメラで撮影します。</span></button><button type="button" class="card" data-open="pdf2jpg"><b>PDFをJPGに</b><span>各ページを画像として保存します。</span></button><button type="button" class="card" data-open="pdf2text"><b>PDFをテキストに</b><span>プレーンテキストまたはMarkdownを取り出します。</span></button></div></section><section><h2>編集と署名</h2><div class="cards"><button type="button" class="card" data-open="edit"><b>PDFを編集</b><span>テキスト、画像、ハイライト、手書き、枠。</span></button><button type="button" class="card" data-open="sign"><b>PDFに署名</b><span>署名を書いて配置します。</span></button><button type="button" class="card" data-open="forms"><b>フォームに入力</b><span>PDFフォームの項目を入力します。</span></button><button type="button" class="card" data-open="watermark"><b>透かし</b><span>文字やロゴをページに重ねます。</span></button><button type="button" class="card" data-open="numbers"><b>ページ番号</b><span>好きな位置に番号を付けます。</span></button><button type="button" class="card" data-open="crop"><b>PDFをトリミング</b><span>ページの余白を切り取ります。</span></button></div></section><section><h2>プライバシーと確認</h2><div class="cards"><button type="button" class="card" data-open="protect"><b>PDFを保護</b><span>開くときのパスワードを設定します。</span></button><button type="button" class="card" data-open="unlock"><b>PDFのロック解除</b><span>知っているパスワードを外します。</span></button><button type="button" class="card" data-open="redact"><b>PDFを墨消し</b><span>情報を完全に塗りつぶします。</span></button><button type="button" class="card" data-open="compare"><b>PDFを比較</b><span>2つの版の違いを見つけます。</span></button></div></section></div>
+<p><a href="https://apps.apple.com/app/id6843211185" rel="noopener">J PDFはMac、iPhone、iPad向けアプリもあります ›</a></p>
+</div>
+<div class="pages" id="pages"></div>
+</main>
+</div>
+</div>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="stamp-file" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="tool-file" hidden>
+<dialog id="tool" aria-labelledby="tool-title"><form method="dialog" novalidate>
+<h2 id="tool-title"></h2><p id="tool-desc"></p>
+<div><button type="button" class="b outline" id="tool-choose"></button></div>
+<p id="tool-current" hidden>開いている文書を使います。</p>
+<ul id="tool-files"></ul>
+<div class="options"><div id="tool-fields"></div><div id="tool-preview"></div></div>
+<p id="tool-note" hidden></p>
+<p id="tool-status" role="status" hidden></p>
+<div id="tool-result"></div>
+<div class="row"><button class="b" value="close">閉じる</button><button class="b primary" id="tool-run" value="run">実行</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="busy" id="busy" role="status" hidden>…</div>
+<dialog id="limit" aria-labelledby="limit-title"><form method="dialog">
+<h2 id="limit-title">ウェブ版の上限</h2>
+<p>ウェブ版で一度に扱えるのは4ファイル、20ページまでです。もっと必要な場合は、J PDFを購入して、App StoreまたはMicrosoft Store（近日公開）のアプリで全機能をご利用ください。</p>
+<div class="row"><button class="b" value="close">閉じる</button><span class="soon">Microsoft Store · 近日公開</span><a class="btn" href="https://apps.apple.com/app/id6843211185" target="_blank" rel="noopener noreferrer">App Store</a></div>
+</form></dialog>
+<dialog id="ask"><form method="dialog">
+<h2 id="ask-title"></h2><p id="ask-text"></p>
+<textarea id="ask-area" rows="3" aria-labelledby="ask-title"></textarea>
+<input type="password" id="ask-pass" autocomplete="off" aria-labelledby="ask-title">
+<div class="row"><button class="b" value="cancel" formnovalidate>キャンセル</button><button class="b primary" id="ask-ok" value="ok">OK</button></div>
+</form></dialog>
+<dialog id="sig"><form method="dialog">
+<h2>あなたの署名</h2><p>指やマウスで書くか、署名の画像を選んでください。</p>
+<canvas id="sig-pad" width="1000" height="400"></canvas>
+<label class="check"><input type="checkbox" id="sig-remember"> このブラウザに記憶する</label>
+<p>これは署名の画像であり、証明書による電子署名ではありません。</p>
+<div class="row">
+<label class="b left">画像を選ぶ<input type="file" id="sig-file" accept="image/png,image/jpeg" hidden></label>
+<button type="button" class="b" id="sig-forget" hidden>保存した署名を削除</button>
+<button type="button" class="b" id="sig-clear">消去</button>
+<button class="b" value="cancel">キャンセル</button>
+<button class="b primary" id="sig-ok" value="ok">署名を使う</button>
+</div>
+</form></dialog>
+<script src="../../app/vendor/pdf-lib/pdf-lib.min.js"></script>
+<script type="module" src="../../app/app.js"></script>
+<script type="application/json" id="strings">{"ok": "OK", "add": "追加", "remove": "削除", "resize": "サイズ変更", "signature": "署名", "textTitle": "テキスト", "passTitle": "パスワード", "passText": "%s は保護されています。", "passWrong": "パスワードが違います。もう一度お試しください。", "cannotOpen": "%s を開けませんでした。ファイルが壊れている可能性があります。", "onlyPdf": "開けるのはPDFファイルだけです。", "discardTitle": "別のファイルを開きますか？", "discardText": "このファイルの変更はまだ保存されていません。", "discard": "変更を破棄", "readOnly": "このPDFは保護されているか編集できないため、表示のみ可能です。パスワードがわかる場合は、ツール › PDFのロック解除 をご利用ください。", "cannotMerge": "%s は保護されています。先に「PDFのロック解除」を使ってから結合してください。", "signedWarning": "このPDFには電子署名があります。編集したコピーを保存すると署名は無効になります。", "selectPage": "%sページを選択", "goPage": "%sページへ移動", "keepOne": "PDFには少なくとも1ページ必要です。", "tickFirst": "先にページを選択してください。", "saved": "コピーができました。元のファイルは変更されていません。", "extracted": "%sページを新しいPDFとして保存しました。", "saveFailed": "PDFを作成できませんでした。", "suffixEdited": "編集済み", "suffixPages": "ページ", "badImage": "その画像は読み込めませんでした。", "placeSignature": "署名を置く場所をタップしてください。", "tools": {"choose": "ファイルを選ぶ", "choose_many": "ファイルを追加", "take": "写真を撮る", "use_current": "開いている文書を使います。", "run": "実行", "close": "閉じる", "working": "処理中…", "progress": "%s / %s ページを処理中…", "done": "完了：%s（%s）", "again": "もう一度ダウンロード", "copy": "コピー", "copied": "コピーしました。", "remove": "削除", "up": "上へ", "down": "下へ", "preview": "プレビュー", "need_file": "先にファイルを選んでください。", "need_two": "PDFを2つ選んでください。", "need_more": "PDFを2つ以上選んでください。", "failed": "処理できませんでした。ファイルが壊れている可能性があります。", "needs_unlock": "このPDFは保護されています。先に「PDFのロック解除」を使ってください。", "bad_ranges": "ページ範囲を確認してください（例：1-3, 5, 8-）。このファイルは%sページです。", "bad_margins": "この余白ではページが残りません。", "bad_chars": "このフォームでは一部の文字を入力できません。", "wrong_password": "パスワードが違います。", "not_locked": "このPDFにはパスワードも制限もありません。", "short_password": "4文字以上にしてください。", "plain_password": "どのPDFリーダーでも開けるように、半角の英字・数字・記号を使ってください。", "mismatch": "2つのパスワードが一致しません。", "smaller": "%s軽くなりました：%s → %s。", "no_gain": "このファイルはほぼ最小のため、ダウンロードしませんでした。", "text_lost": "ページは画像として保存されたため、テキストは選択できません。", "limit_title": "ウェブ版の上限", "limit": "ウェブ版で一度に扱えるのは{files}ファイル、{pages}ページまでです。もっと必要な場合は、J PDFを購入して、App StoreまたはMicrosoft Store（近日公開）のアプリで全機能をご利用ください。", "limit_note": "一度に{files}ファイル、{pages}ページまで。それ以上はアプリをご利用ください。", "ms_soon": "Microsoft Store · 近日公開", "no_gain_try": "このレベルではほとんど軽くならないため、ダウンロードしませんでした。「最大」をお試しください。", "no_text": "このPDFには取り出せるテキストがありません（スキャンかもしれません）。画像の文字認識はJ PDFアプリにあります。", "no_fields": "このPDFには入力欄がありません。「PDFを編集」で書き込めます。", "page": "%sページ", "same": "%sページ：目立つ違いはありません", "differs": "%sページ：違いを赤で表示", "only_one": "%sページは片方のファイルにしかありません", "report": "レポートをダウンロード", "compare_done": "%s / %s ページに違いがあります。", "bad_image": "その画像は読み込めませんでした。", "protect_note": "パスワードは大切に保管してください。復元はできません。", "crop_note": "トリミングは余白を隠すだけで、内容はファイルに残ります。完全に消すには「PDFを墨消し」を使ってください。", "repair_note": "読み取れるページからファイルを作り直します。", "unlock_note": "ファイルを開くパスワードが必要です。推測はしません。パスワードなしで開けて印刷やコピーだけ制限されている場合は、空欄のままにしてください。", "compare_note": "1つ目が古い版、2つ目が新しい版です。", "redacted": "画像として保存したため、墨消しした内容は復元できません。", "blank": "白紙ページ", "image": "画像", "box": "枠", "redact": "墨消し", "redact_hint": "消したい部分をドラッグしてください。保存すると反映されます。", "image_hint": "画像を置く場所をタップしてください。", "f_mode": "方法", "o_ranges": "ページ範囲で", "o_every": "Nページごと", "o_each": "1ページずつ", "f_ranges": "ページ（例：1-3, 5, 8-）", "f_every": "1ファイルのページ数", "f_turn": "回転", "o_90": "右へ90°", "o_180": "180°", "o_270": "左へ90°", "f_level": "レベル", "o_light": "弱（最高画質）", "o_medium": "おすすめ", "o_strong": "強", "o_pictures": "最大（ページは画像になります）", "f_size": "ページサイズ", "o_fit": "画像に合わせる", "o_a4": "A4", "o_letter": "レター", "f_margin": "余白", "o_0": "なし", "o_24": "狭い", "o_48": "広い", "f_look": "仕上がり", "o_color": "カラー", "o_gray": "グレー", "o_bw": "白黒", "f_dpi": "画質", "o_96": "画面（96 dpi）", "o_150": "高（150 dpi）", "o_300": "印刷（300 dpi）", "f_format": "形式", "o_txt": "プレーンテキスト", "o_md": "Markdown", "f_text": "文字", "f_logo": "または画像（ロゴ）", "f_style": "スタイル", "o_diagonal": "斜め", "o_straight": "水平", "o_mosaic": "繰り返し", "f_position": "位置", "o_top": "上", "o_middle": "中央", "o_bottom": "下", "f_scale": "幅（%）", "f_color": "色", "f_opacity": "不透明度（%）", "watermark_text": "下書き", "f_place": "位置", "o_bottom_center": "下中央", "o_bottom_right": "右下", "o_bottom_left": "左下", "o_top_center": "上中央", "o_top_right": "右上", "o_top_left": "左上", "f_numbering": "スタイル", "o_n": "1", "o_n_of": "1 / 5", "o_page_n": "1ページ", "o_page_of": "1 / 5ページ", "fmt_page_n": "{n}ページ", "fmt_page_of": "{n} / {total}ページ", "f_start": "開始番号", "f_from": "開始ページ", "f_top": "上（mm）", "f_bottom": "下（mm）", "f_left": "左（mm）", "f_right": "右（mm）", "f_flatten": "入力内容を固定する（編集不可）", "f_password": "パスワード", "f_password2": "パスワード（確認）", "suffix": {"merge": "結合", "split": "分割", "rotate": "回転", "compress": "圧縮", "repair": "修復", "jpg2pdf": "画像", "scan": "スキャン", "pdf2jpg": "ページ", "watermark": "透かし", "numbers": "番号付き", "crop": "トリミング", "protect": "保護", "unlock": "解除", "forms": "入力済み", "compare": "比較"}, "maxFiles": 4, "maxPages": 20}}</script>
+</body>
+</html>

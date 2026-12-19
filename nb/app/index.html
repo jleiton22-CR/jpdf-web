@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../app/lang.js?v=2" data-here="nb" data-root="../../" data-langs="es,en,de,fr,it,pt,zh,ja,ko,nl,nb,da"></script>
+<title>J PDF på nettet: gratis PDF-verktøy i nettleseren</title>
+<meta name="description" content="Gratis PDF-verktøy i nettleseren: rediger, signer, slå sammen, del opp, komprimer, konverter, beskytt, sladd og mer. Filene blir på enheten din.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jpdf.jglapps.com/nb/app/">
+<link rel="alternate" hreflang="es" href="https://jpdf.jglapps.com/es/app/">
+<link rel="alternate" hreflang="en" href="https://jpdf.jglapps.com/app/">
+<link rel="alternate" hreflang="de" href="https://jpdf.jglapps.com/de/app/">
+<link rel="alternate" hreflang="fr" href="https://jpdf.jglapps.com/fr/app/">
+<link rel="alternate" hreflang="it" href="https://jpdf.jglapps.com/it/app/">
+<link rel="alternate" hreflang="pt-BR" href="https://jpdf.jglapps.com/pt/app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jpdf.jglapps.com/zh/app/">
+<link rel="alternate" hreflang="ja" href="https://jpdf.jglapps.com/ja/app/">
+<link rel="alternate" hreflang="ko" href="https://jpdf.jglapps.com/ko/app/">
+<link rel="alternate" hreflang="nl" href="https://jpdf.jglapps.com/nl/app/">
+<link rel="alternate" hreflang="nb" href="https://jpdf.jglapps.com/nb/app/">
+<link rel="alternate" hreflang="da" href="https://jpdf.jglapps.com/da/app/">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../app/app.css">
+</head>
+<body>
+<div id="app" data-tool="select">
+<header class="bar">
+<a class="brand" href="../../"><img class="brand-icon" src="../../img/icon.png" alt="" width="24" height="24"><span>J PDF</span></a>
+<button type="button" class="b" id="side-toggle">Sider</button>
+<button type="button" class="b" id="tools-btn">Verktøy</button>
+<span class="name" id="name"></span>
+<select class="lang" id="lang" aria-label="Language"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt-BR">Português</option><option value="zh" lang="zh-Hans">中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb" selected>Norsk</option><option value="da" lang="da">Dansk</option></select>
+<a class="b get" href="https://apps.apple.com/app/id6843211185" rel="noopener">Hent appen</a>
+<button type="button" class="b " id="open">Åpne</button>
+<button type="button" class="b primary" id="save">Last ned</button>
+</header>
+<div class="bar tools" role="toolbar">
+<button type="button" class="b" data-tool="select" aria-pressed="false">Flytt</button><button type="button" class="b" data-tool="hl" aria-pressed="false">Uthev</button><button type="button" class="b" data-tool="ink" aria-pressed="false">Tegn</button><button type="button" class="b" data-tool="text" aria-pressed="false">Tekst</button><button type="button" class="b" data-tool="image" aria-pressed="false">Bilde</button><button type="button" class="b" data-tool="box" aria-pressed="false">Ramme</button><button type="button" class="b" data-tool="sign" aria-pressed="false">Signer</button><button type="button" class="b" data-tool="redact" aria-pressed="false">Sladd</button><button type="button" class="b" data-tool="erase" aria-pressed="false">Visk ut</button>
+<span class="swatches" id="colors" hidden><button type="button" class="swatch" value="#1d1d1f" style="background:#1d1d1f" aria-label="Farge 1" aria-pressed="true"></button><button type="button" class="swatch" value="#1f4fd8" style="background:#1f4fd8" aria-label="Farge 2" aria-pressed="false"></button><button type="button" class="swatch" value="#d92d20" style="background:#d92d20" aria-label="Farge 3" aria-pressed="false"></button><button type="button" class="swatch" value="#15803d" style="background:#15803d" aria-label="Farge 4" aria-pressed="false"></button></span><span class="swatches" id="hl-colors" hidden><button type="button" class="swatch" value="#ffd60a" style="background:#ffd60a" aria-label="Farge 1" aria-pressed="true"></button><button type="button" class="swatch" value="#86efac" style="background:#86efac" aria-label="Farge 2" aria-pressed="false"></button><button type="button" class="swatch" value="#7dd3fc" style="background:#7dd3fc" aria-label="Farge 3" aria-pressed="false"></button><button type="button" class="swatch" value="#f9a8d4" style="background:#f9a8d4" aria-label="Farge 4" aria-pressed="false"></button></span>
+<span class="sep"></span>
+<button type="button" class="b " id="undo">Angre</button><button type="button" class="b " id="redo">Gjør om</button>
+<span class="sep"></span>
+<button type="button" class="b " id="add">Legg til PDF</button><button type="button" class="b" id="blank">Tom side</button>
+<span class="spacer"></span>
+<button type="button" class="b" id="zoom-out" aria-label="Zoom ut">−</button>
+<button type="button" class="b" id="zoom-in" aria-label="Zoom inn">+</button>
+</div>
+<div class="banner" id="banner" role="status" hidden></div>
+<div class="work">
+<aside class="side" id="side" aria-label="Sider">
+<div class="side-actions"><button type="button" class="b " id="rotate">Roter</button><button type="button" class="b " id="delete">Slett</button><button type="button" class="b " id="up">Flytt opp</button><button type="button" class="b " id="down">Flytt ned</button><button type="button" class="b " id="extract">Hent ut valgte</button></div>
+<ol class="thumbs" id="thumbs"></ol>
+</aside>
+<main class="viewer" id="viewer">
+<div class="empty">
+<img src="../../img/icon.png" alt="" width="64" height="64">
+<h1>PDF-verktøy i nettleseren</h1>
+<p>Rediger, signer, slå sammen, del opp, komprimer, konverter, beskytt og mer. Gratis og uten konto. Opptil 4 filer og 20 sider om gangen. Trenger du mer, bruk appen.</p>
+<button type="button" class="btn" id="start">Åpne en PDF for redigering</button>
+<a class="paypal" href="https://www.paypal.com/donate/?business=leiton%40live.com&amp;no_recurring=0&amp;item_name=J+PDF&amp;currency_code=USD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="#003087" d="M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z"/><path fill="#009cde" d="M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z"/></svg><span>Gi en gave med PayPal</span></a>
+<p>eller slipp den hvor som helst på siden. Eller velg et verktøy:</p>
+<p class="privacy">Filene dine lastes ikke opp. Alt skjer i denne fanen.</p>
+<div class="hub"><section><h2>Organiser</h2><div class="cards"><button type="button" class="card" data-open="merge"><b>Slå sammen PDF</b><span>Sett sammen flere PDF-er i ønsket rekkefølge.</span></button><button type="button" class="card" data-open="split"><b>Del opp PDF</b><span>Del en PDF eller hent ut sideområder.</span></button><button type="button" class="card" data-open="organize"><b>Organiser sider</b><span>Endre rekkefølge, roter, slett og legg til tomme sider.</span></button><button type="button" class="card" data-open="rotate"><b>Roter PDF</b><span>Roter alle sidene på én gang.</span></button></div></section><section><h2>Optimaliser</h2><div class="cards"><button type="button" class="card" data-open="compress"><b>Komprimer PDF</b><span>Gjør skanninger og PDF-er med bilder mindre.</span></button><button type="button" class="card" data-open="repair"><b>Reparer PDF</b><span>Bygg opp igjen en fil som ikke åpnes riktig.</span></button></div></section><section><h2>Konverter</h2><div class="cards"><button type="button" class="card" data-open="jpg2pdf"><b>Bilder til PDF</b><span>Gjør JPG- eller PNG-bilder til en PDF.</span></button><button type="button" class="card" data-open="scan"><b>Skann til PDF</b><span>Fotografer papirer med kameraet.</span></button><button type="button" class="card" data-open="pdf2jpg"><b>PDF til JPG</b><span>Lagre hver side som et bilde.</span></button><button type="button" class="card" data-open="pdf2text"><b>PDF til tekst</b><span>Hent ut teksten som ren tekst eller Markdown.</span></button></div></section><section><h2>Rediger og signer</h2><div class="cards"><button type="button" class="card" data-open="edit"><b>Rediger PDF</b><span>Tekst, bilder, utheving, tegning og rammer.</span></button><button type="button" class="card" data-open="sign"><b>Signer PDF</b><span>Tegn signaturen og plasser den.</span></button><button type="button" class="card" data-open="forms"><b>Fyll ut skjema</b><span>Fyll ut feltene i et PDF-skjema.</span></button><button type="button" class="card" data-open="watermark"><b>Vannmerke</b><span>Stemple tekst eller logo på sidene.</span></button><button type="button" class="card" data-open="numbers"><b>Sidetall</b><span>Nummerer sidene der du vil.</span></button><button type="button" class="card" data-open="crop"><b>Beskjær PDF</b><span>Skjær bort margene.</span></button></div></section><section><h2>Personvern og kontroll</h2><div class="cards"><button type="button" class="card" data-open="protect"><b>Beskytt PDF</b><span>Krev passord for å åpne.</span></button><button type="button" class="card" data-open="unlock"><b>Lås opp PDF</b><span>Fjern et passord du kjenner.</span></button><button type="button" class="card" data-open="redact"><b>Sladd PDF</b><span>Skjul opplysninger for godt.</span></button><button type="button" class="card" data-open="compare"><b>Sammenlign PDF</b><span>Finn hva som er endret mellom to versjoner.</span></button></div></section></div>
+<p><a href="https://apps.apple.com/app/id6843211185" rel="noopener">J PDF finnes også som app for Mac, iPhone og iPad ›</a></p>
+</div>
+<div class="pages" id="pages"></div>
+</main>
+</div>
+</div>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="stamp-file" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="tool-file" hidden>
+<dialog id="tool" aria-labelledby="tool-title"><form method="dialog" novalidate>
+<h2 id="tool-title"></h2><p id="tool-desc"></p>
+<div><button type="button" class="b outline" id="tool-choose"></button></div>
+<p id="tool-current" hidden>Det åpne dokumentet brukes.</p>
+<ul id="tool-files"></ul>
+<div class="options"><div id="tool-fields"></div><div id="tool-preview"></div></div>
+<p id="tool-note" hidden></p>
+<p id="tool-status" role="status" hidden></p>
+<div id="tool-result"></div>
+<div class="row"><button class="b" value="close">Lukk</button><button class="b primary" id="tool-run" value="run">Utfør</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="busy" id="busy" role="status" hidden>…</div>
+<dialog id="limit" aria-labelledby="limit-title"><form method="dialog">
+<h2 id="limit-title">Grense i nettversjonen</h2>
+<p>Nettversjonen tar opptil 4 filer og 20 sider om gangen. Trenger du mer? Kjøp J PDF og lås opp alle funksjoner i appen fra App Store eller Microsoft Store (kommer snart).</p>
+<div class="row"><button class="b" value="close">Lukk</button><span class="soon">Microsoft Store · Kommer snart</span><a class="btn" href="https://apps.apple.com/app/id6843211185" target="_blank" rel="noopener noreferrer">App Store</a></div>
+</form></dialog>
+<dialog id="ask"><form method="dialog">
+<h2 id="ask-title"></h2><p id="ask-text"></p>
+<textarea id="ask-area" rows="3" aria-labelledby="ask-title"></textarea>
+<input type="password" id="ask-pass" autocomplete="off" aria-labelledby="ask-title">
+<div class="row"><button class="b" value="cancel" formnovalidate>Avbryt</button><button class="b primary" id="ask-ok" value="ok">OK</button></div>
+</form></dialog>
+<dialog id="sig"><form method="dialog">
+<h2>Signaturen din</h2><p>Tegn den med fingeren eller musen, eller velg et bilde av den.</p>
+<canvas id="sig-pad" width="1000" height="400"></canvas>
+<label class="check"><input type="checkbox" id="sig-remember"> Husk i denne nettleseren</label>
+<p>Dette er et bilde av signaturen din, ikke en sertifikatbasert digital signatur.</p>
+<div class="row">
+<label class="b left">Velg bilde<input type="file" id="sig-file" accept="image/png,image/jpeg" hidden></label>
+<button type="button" class="b" id="sig-forget" hidden>Glem lagret</button>
+<button type="button" class="b" id="sig-clear">Tøm</button>
+<button class="b" value="cancel">Avbryt</button>
+<button class="b primary" id="sig-ok" value="ok">Bruk signatur</button>
+</div>
+</form></dialog>
+<script src="../../app/vendor/pdf-lib/pdf-lib.min.js"></script>
+<script type="module" src="../../app/app.js"></script>
+<script type="application/json" id="strings">{"ok": "OK", "add": "Legg til", "remove": "Fjern", "resize": "Endre størrelse", "signature": "Signatur", "textTitle": "Tekst", "passTitle": "Passord", "passText": "%s er beskyttet.", "passWrong": "Passordet er feil. Prøv igjen.", "cannotOpen": "Kunne ikke åpne %s. Filen kan være skadet.", "onlyPdf": "Bare PDF-filer kan åpnes.", "discardTitle": "Åpne en annen fil?", "discardText": "Du har ikke lastet ned endringene i denne.", "discard": "Forkast endringer", "readOnly": "Denne PDF-en er beskyttet eller kan ikke redigeres, så her kan du bare se den. Kan du passordet, bruk Verktøy › Lås opp PDF.", "cannotMerge": "%s er beskyttet. Bruk først «Lås opp PDF», og slå den så sammen.", "signedWarning": "Denne PDF-en er digitalt signert. En redigert kopi gjør signaturen ugyldig.", "selectPage": "Velg side %s", "goPage": "Gå til side %s", "keepOne": "En PDF må ha minst én side.", "tickFirst": "Kryss først av sidene du vil ha.", "saved": "Kopien er klar. Originalfilen er uendret.", "extracted": "Lastet ned %s side(r) som en ny PDF.", "saveFailed": "Kunne ikke lage PDF-en.", "suffixEdited": "redigert", "suffixPages": "sider", "badImage": "Kunne ikke lese bildet.", "placeSignature": "Trykk nå der signaturen skal stå.", "tools": {"choose": "Velg fil", "choose_many": "Legg til filer", "take": "Ta bilde", "use_current": "Det åpne dokumentet brukes.", "run": "Utfør", "close": "Lukk", "working": "Arbeider…", "progress": "Side %s av %s…", "done": "Ferdig: %s (%s)", "again": "Last ned igjen", "copy": "Kopier", "copied": "Kopiert.", "remove": "Fjern", "up": "Flytt opp", "down": "Flytt ned", "preview": "Forhåndsvisning", "need_file": "Velg en fil først.", "need_two": "Velg to PDF-er.", "need_more": "Velg minst to PDF-er.", "failed": "Det gikk ikke. Filen kan være skadet.", "needs_unlock": "Denne PDF-en er beskyttet. Bruk først «Lås opp PDF».", "bad_ranges": "Sjekk sideområdene, for eksempel 1-3, 5, 8-. Filen har %s sider.", "bad_margins": "Med de margene blir det ingen side igjen.", "bad_chars": "Dette skjemaet kan ikke skrive noen av de tegnene.", "wrong_password": "Passordet er feil.", "not_locked": "Denne PDF-en har verken passord eller begrensninger.", "short_password": "Bruk minst 4 tegn.", "plain_password": "Bruk bokstaver uten aksenter (ikke æ, ø, å), tall og symboler, så alle PDF-lesere kan åpne filen.", "mismatch": "De to passordene er forskjellige.", "smaller": "%s mindre: %s → %s.", "no_gain": "Filen er allerede nesten så liten den kan bli, så ingenting ble lastet ned.", "text_lost": "Sidene ble lagret som bilder: teksten kan ikke lenger markeres.", "limit_title": "Grense i nettversjonen", "limit": "Nettversjonen tar opptil {files} filer og {pages} sider om gangen. Trenger du mer? Kjøp J PDF og lås opp alle funksjoner i appen fra App Store eller Microsoft Store (kommer snart).", "limit_note": "Opptil {files} filer og {pages} sider om gangen. Trenger du mer, bruk appen.", "ms_soon": "Microsoft Store · Kommer snart", "no_gain_try": "Dette nivået sparer nesten ingenting, så ingenting ble lastet ned. Prøv «Maksimal».", "no_text": "Det er ingen tekst å hente ut av denne PDF-en (kanskje en skanning). Tekstgjenkjenning i bilder finnes i J PDF-appen.", "no_fields": "Denne PDF-en har ingen felt å fylle ut. Du kan skrive på den med «Rediger PDF».", "page": "Side %s", "same": "Side %s: ingen synlige forskjeller", "differs": "Side %s: forskjeller i rødt", "only_one": "Side %s finnes bare i én av filene", "report": "Last ned rapport", "compare_done": "%s av %s sider er forskjellige.", "bad_image": "Kunne ikke lese bildet.", "protect_note": "Ta godt vare på passordet: det kan ikke gjenopprettes.", "crop_note": "Beskjæring skjuler bare margene; innholdet blir liggende i filen. Bruk «Sladd PDF» for å fjerne det helt.", "repair_note": "Bygger filen opp igjen av sidene som fortsatt kan leses.", "unlock_note": "Du trenger passordet som åpner filen. Ingenting gjettes. Åpnes den uten og bare begrenser utskrift eller kopiering, la feltet stå tomt.", "compare_note": "Den første filen er den gamle versjonen og den andre den nye.", "redacted": "Lagret som bilder, så det sladdede ikke kan gjenopprettes.", "blank": "Tom side", "image": "Bilde", "box": "Ramme", "redact": "Sladd", "redact_hint": "Dra over det du vil fjerne. Last ned for å ta det i bruk.", "image_hint": "Trykk nå der bildet skal stå.", "f_mode": "Metode", "o_ranges": "Etter sideområder", "o_every": "Hver N-te side", "o_each": "Én fil per side", "f_ranges": "Sider (f.eks. 1-3, 5, 8-)", "f_every": "Sider per fil", "f_turn": "Rotasjon", "o_90": "90° mot høyre", "o_180": "180°", "o_270": "90° mot venstre", "f_level": "Nivå", "o_light": "Lett (best kvalitet)", "o_medium": "Anbefalt", "o_strong": "Sterk", "o_pictures": "Maksimal (sidene blir bilder)", "f_size": "Sidestørrelse", "o_fit": "Som bildet", "o_a4": "A4", "o_letter": "Letter", "f_margin": "Marg", "o_0": "Ingen", "o_24": "Liten", "o_48": "Stor", "f_look": "Utseende", "o_color": "Farge", "o_gray": "Gråtoner", "o_bw": "Svart-hvitt", "f_dpi": "Kvalitet", "o_96": "Skjerm (96 ppt)", "o_150": "God (150 ppt)", "o_300": "Utskrift (300 ppt)", "f_format": "Format", "o_txt": "Ren tekst", "o_md": "Markdown", "f_text": "Tekst", "f_logo": "Eller et bilde (logo)", "f_style": "Stil", "o_diagonal": "Diagonal", "o_straight": "Rett", "o_mosaic": "Gjentatt", "f_position": "Plassering", "o_top": "Øverst", "o_middle": "Midten", "o_bottom": "Nederst", "f_scale": "Bredde (%)", "f_color": "Farge", "f_opacity": "Dekkevne (%)", "watermark_text": "UTKAST", "f_place": "Plassering", "o_bottom_center": "Nederst i midten", "o_bottom_right": "Nederst til høyre", "o_bottom_left": "Nederst til venstre", "o_top_center": "Øverst i midten", "o_top_right": "Øverst til høyre", "o_top_left": "Øverst til venstre", "f_numbering": "Stil", "o_n": "1", "o_n_of": "1 / 5", "o_page_n": "Side 1", "o_page_of": "Side 1 av 5", "fmt_page_n": "Side {n}", "fmt_page_of": "Side {n} av {total}", "f_start": "Første nummer", "f_from": "Start på side", "f_top": "Topp (mm)", "f_bottom": "Bunn (mm)", "f_left": "Venstre (mm)", "f_right": "Høyre (mm)", "f_flatten": "Lås svarene (kan ikke lenger redigeres)", "f_password": "Passord", "f_password2": "Gjenta passordet", "suffix": {"merge": "sammenslatt", "split": "del", "rotate": "rotert", "compress": "komprimert", "repair": "reparert", "jpg2pdf": "bilder", "scan": "skann", "pdf2jpg": "side", "watermark": "vannmerke", "numbers": "nummerert", "crop": "beskaret", "protect": "beskyttet", "unlock": "laast-opp", "forms": "utfylt", "compare": "sammenligning"}, "maxFiles": 4, "maxPages": 20}}</script>
+</body>
+</html>

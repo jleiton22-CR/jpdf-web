@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../app/lang.js?v=2" data-here="zh" data-root="../../" data-langs="es,en,de,fr,it,pt,zh,ja,ko,nl,nb,da"></script>
+<title>J PDF 网页版：浏览器中的免费 PDF 工具</title>
+<meta name="description" content="浏览器中的免费 PDF 工具：编辑、签名、合并、拆分、压缩、转换、加密、涂黑等。文件始终留在你的设备上。">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jpdf.jglapps.com/zh/app/">
+<link rel="alternate" hreflang="es" href="https://jpdf.jglapps.com/es/app/">
+<link rel="alternate" hreflang="en" href="https://jpdf.jglapps.com/app/">
+<link rel="alternate" hreflang="de" href="https://jpdf.jglapps.com/de/app/">
+<link rel="alternate" hreflang="fr" href="https://jpdf.jglapps.com/fr/app/">
+<link rel="alternate" hreflang="it" href="https://jpdf.jglapps.com/it/app/">
+<link rel="alternate" hreflang="pt-BR" href="https://jpdf.jglapps.com/pt/app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jpdf.jglapps.com/zh/app/">
+<link rel="alternate" hreflang="ja" href="https://jpdf.jglapps.com/ja/app/">
+<link rel="alternate" hreflang="ko" href="https://jpdf.jglapps.com/ko/app/">
+<link rel="alternate" hreflang="nl" href="https://jpdf.jglapps.com/nl/app/">
+<link rel="alternate" hreflang="nb" href="https://jpdf.jglapps.com/nb/app/">
+<link rel="alternate" hreflang="da" href="https://jpdf.jglapps.com/da/app/">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../app/app.css">
+</head>
+<body>
+<div id="app" data-tool="select">
+<header class="bar">
+<a class="brand" href="../../"><img class="brand-icon" src="../../img/icon.png" alt="" width="24" height="24"><span>J PDF</span></a>
+<button type="button" class="b" id="side-toggle">页面</button>
+<button type="button" class="b" id="tools-btn">工具</button>
+<span class="name" id="name"></span>
+<select class="lang" id="lang" aria-label="Language"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt-BR">Português</option><option value="zh" lang="zh-Hans" selected>中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk</option><option value="da" lang="da">Dansk</option></select>
+<a class="b get" href="https://apps.apple.com/app/id6843211185" rel="noopener">获取应用</a>
+<button type="button" class="b " id="open">打开</button>
+<button type="button" class="b primary" id="save">下载</button>
+</header>
+<div class="bar tools" role="toolbar">
+<button type="button" class="b" data-tool="select" aria-pressed="false">移动</button><button type="button" class="b" data-tool="hl" aria-pressed="false">高亮</button><button type="button" class="b" data-tool="ink" aria-pressed="false">绘图</button><button type="button" class="b" data-tool="text" aria-pressed="false">文字</button><button type="button" class="b" data-tool="image" aria-pressed="false">图片</button><button type="button" class="b" data-tool="box" aria-pressed="false">方框</button><button type="button" class="b" data-tool="sign" aria-pressed="false">签名</button><button type="button" class="b" data-tool="redact" aria-pressed="false">涂黑</button><button type="button" class="b" data-tool="erase" aria-pressed="false">擦除</button>
+<span class="swatches" id="colors" hidden><button type="button" class="swatch" value="#1d1d1f" style="background:#1d1d1f" aria-label="颜色 1" aria-pressed="true"></button><button type="button" class="swatch" value="#1f4fd8" style="background:#1f4fd8" aria-label="颜色 2" aria-pressed="false"></button><button type="button" class="swatch" value="#d92d20" style="background:#d92d20" aria-label="颜色 3" aria-pressed="false"></button><button type="button" class="swatch" value="#15803d" style="background:#15803d" aria-label="颜色 4" aria-pressed="false"></button></span><span class="swatches" id="hl-colors" hidden><button type="button" class="swatch" value="#ffd60a" style="background:#ffd60a" aria-label="颜色 1" aria-pressed="true"></button><button type="button" class="swatch" value="#86efac" style="background:#86efac" aria-label="颜色 2" aria-pressed="false"></button><button type="button" class="swatch" value="#7dd3fc" style="background:#7dd3fc" aria-label="颜色 3" aria-pressed="false"></button><button type="button" class="swatch" value="#f9a8d4" style="background:#f9a8d4" aria-label="颜色 4" aria-pressed="false"></button></span>
+<span class="sep"></span>
+<button type="button" class="b " id="undo">撤销</button><button type="button" class="b " id="redo">重做</button>
+<span class="sep"></span>
+<button type="button" class="b " id="add">添加 PDF</button><button type="button" class="b" id="blank">空白页</button>
+<span class="spacer"></span>
+<button type="button" class="b" id="zoom-out" aria-label="缩小">−</button>
+<button type="button" class="b" id="zoom-in" aria-label="放大">+</button>
+</div>
+<div class="banner" id="banner" role="status" hidden></div>
+<div class="work">
+<aside class="side" id="side" aria-label="页面">
+<div class="side-actions"><button type="button" class="b " id="rotate">旋转</button><button type="button" class="b " id="delete">删除</button><button type="button" class="b " id="up">上移</button><button type="button" class="b " id="down">下移</button><button type="button" class="b " id="extract">提取所选</button></div>
+<ol class="thumbs" id="thumbs"></ol>
+</aside>
+<main class="viewer" id="viewer">
+<div class="empty">
+<img src="../../img/icon.png" alt="" width="64" height="64">
+<h1>浏览器中的 PDF 工具</h1>
+<p>编辑、签名、合并、拆分、压缩、转换、加密等。免费，无需账号。 一次最多 4 个文件、20 页。需要更多请使用应用。</p>
+<button type="button" class="btn" id="start">打开 PDF 进行编辑</button>
+<a class="paypal" href="https://www.paypal.com/donate/?business=leiton%40live.com&amp;no_recurring=0&amp;item_name=J+PDF&amp;currency_code=USD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="#003087" d="M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z"/><path fill="#009cde" d="M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z"/></svg><span>用 PayPal 捐赠</span></a>
+<p>或将文件拖到页面任意位置。也可以选择一个工具：</p>
+<p class="privacy">你的文件不会上传。一切都在这个标签页中完成。</p>
+<div class="hub"><section><h2>整理</h2><div class="cards"><button type="button" class="card" data-open="merge"><b>合并 PDF</b><span>按你想要的顺序合并多个 PDF。</span></button><button type="button" class="card" data-open="split"><b>拆分 PDF</b><span>将 PDF 分成几部分或提取页面范围。</span></button><button type="button" class="card" data-open="organize"><b>整理页面</b><span>排序、旋转、删除和添加空白页。</span></button><button type="button" class="card" data-open="rotate"><b>旋转 PDF</b><span>一次旋转所有页面。</span></button></div></section><section><h2>优化</h2><div class="cards"><button type="button" class="card" data-open="compress"><b>压缩 PDF</b><span>缩小扫描件和含照片的 PDF。</span></button><button type="button" class="card" data-open="repair"><b>修复 PDF</b><span>重建无法正常打开的文件。</span></button></div></section><section><h2>转换</h2><div class="cards"><button type="button" class="card" data-open="jpg2pdf"><b>图片转 PDF</b><span>将 JPG 或 PNG 图片转为 PDF。</span></button><button type="button" class="card" data-open="scan"><b>扫描为 PDF</b><span>用相机拍摄纸质文件。</span></button><button type="button" class="card" data-open="pdf2jpg"><b>PDF 转 JPG</b><span>将每一页保存为图片。</span></button><button type="button" class="card" data-open="pdf2text"><b>PDF 转文本</b><span>提取纯文本或 Markdown。</span></button></div></section><section><h2>编辑与签名</h2><div class="cards"><button type="button" class="card" data-open="edit"><b>编辑 PDF</b><span>文字、图片、高亮、绘图和方框。</span></button><button type="button" class="card" data-open="sign"><b>签署 PDF</b><span>书写签名并放到页面上。</span></button><button type="button" class="card" data-open="forms"><b>填写表单</b><span>填写 PDF 表单中的字段。</span></button><button type="button" class="card" data-open="watermark"><b>添加水印</b><span>在页面上加盖文字或标志。</span></button><button type="button" class="card" data-open="numbers"><b>添加页码</b><span>在指定位置为页面编号。</span></button><button type="button" class="card" data-open="crop"><b>裁剪 PDF</b><span>裁掉页面边距。</span></button></div></section><section><h2>隐私与审阅</h2><div class="cards"><button type="button" class="card" data-open="protect"><b>加密 PDF</b><span>设置打开文件的密码。</span></button><button type="button" class="card" data-open="unlock"><b>解除 PDF 密码</b><span>移除你已知的密码。</span></button><button type="button" class="card" data-open="redact"><b>涂黑 PDF</b><span>永久遮盖敏感信息。</span></button><button type="button" class="card" data-open="compare"><b>比较 PDF</b><span>找出两个版本之间的差异。</span></button></div></section></div>
+<p><a href="https://apps.apple.com/app/id6843211185" rel="noopener">J PDF 还有 Mac、iPhone 和 iPad 应用 ›</a></p>
+</div>
+<div class="pages" id="pages"></div>
+</main>
+</div>
+</div>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="stamp-file" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="tool-file" hidden>
+<dialog id="tool" aria-labelledby="tool-title"><form method="dialog" novalidate>
+<h2 id="tool-title"></h2><p id="tool-desc"></p>
+<div><button type="button" class="b outline" id="tool-choose"></button></div>
+<p id="tool-current" hidden>使用当前打开的文档。</p>
+<ul id="tool-files"></ul>
+<div class="options"><div id="tool-fields"></div><div id="tool-preview"></div></div>
+<p id="tool-note" hidden></p>
+<p id="tool-status" role="status" hidden></p>
+<div id="tool-result"></div>
+<div class="row"><button class="b" value="close">关闭</button><button class="b primary" id="tool-run" value="run">执行</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="busy" id="busy" role="status" hidden>…</div>
+<dialog id="limit" aria-labelledby="limit-title"><form method="dialog">
+<h2 id="limit-title">网页版限制</h2>
+<p>网页版一次最多处理 4 个文件、20 页。需要更多？购买 J PDF，即可在 App Store 或 Microsoft Store（即将推出）的应用中解锁全部功能。</p>
+<div class="row"><button class="b" value="close">关闭</button><span class="soon">Microsoft Store · 即将推出</span><a class="btn" href="https://apps.apple.com/app/id6843211185" target="_blank" rel="noopener noreferrer">App Store</a></div>
+</form></dialog>
+<dialog id="ask"><form method="dialog">
+<h2 id="ask-title"></h2><p id="ask-text"></p>
+<textarea id="ask-area" rows="3" aria-labelledby="ask-title"></textarea>
+<input type="password" id="ask-pass" autocomplete="off" aria-labelledby="ask-title">
+<div class="row"><button class="b" value="cancel" formnovalidate>取消</button><button class="b primary" id="ask-ok" value="ok">确定</button></div>
+</form></dialog>
+<dialog id="sig"><form method="dialog">
+<h2>你的签名</h2><p>用手指或鼠标书写，或选择一张签名图片。</p>
+<canvas id="sig-pad" width="1000" height="400"></canvas>
+<label class="check"><input type="checkbox" id="sig-remember"> 在此浏览器中记住</label>
+<p>这是你签名的图片，并非基于证书的数字签名。</p>
+<div class="row">
+<label class="b left">选择图片<input type="file" id="sig-file" accept="image/png,image/jpeg" hidden></label>
+<button type="button" class="b" id="sig-forget" hidden>删除已保存</button>
+<button type="button" class="b" id="sig-clear">清除</button>
+<button class="b" value="cancel">取消</button>
+<button class="b primary" id="sig-ok" value="ok">使用签名</button>
+</div>
+</form></dialog>
+<script src="../../app/vendor/pdf-lib/pdf-lib.min.js"></script>
+<script type="module" src="../../app/app.js"></script>
+<script type="application/json" id="strings">{"ok": "确定", "add": "添加", "remove": "移除", "resize": "调整大小", "signature": "签名", "textTitle": "文字", "passTitle": "密码", "passText": "%s 受密码保护。", "passWrong": "密码不正确，请重试。", "cannotOpen": "无法打开 %s。文件可能已损坏。", "onlyPdf": "只能打开 PDF 文件。", "discardTitle": "打开另一个文件？", "discardText": "当前文件的修改尚未下载。", "discard": "放弃修改", "readOnly": "此 PDF 受保护或无法编辑，只能在此查看。如果你知道密码，请使用 工具 › 解除 PDF 密码。", "cannotMerge": "%s 受保护。请先使用“解除 PDF 密码”，再进行合并。", "signedWarning": "此 PDF 带有数字签名。下载编辑后的副本会使签名失效。", "selectPage": "选择第 %s 页", "goPage": "跳到第 %s 页", "keepOne": "PDF 至少需要一页。", "tickFirst": "请先勾选需要的页面。", "saved": "副本已生成。原文件未改动。", "extracted": "已将 %s 页下载为新的 PDF。", "saveFailed": "无法创建 PDF。", "suffixEdited": "已编辑", "suffixPages": "页面", "badImage": "无法读取该图片。", "placeSignature": "现在点击要放置签名的位置。", "tools": {"choose": "选择文件", "choose_many": "添加文件", "take": "拍照", "use_current": "使用当前打开的文档。", "run": "执行", "close": "关闭", "working": "处理中…", "progress": "正在处理第 %s 页，共 %s 页…", "done": "完成：%s（%s）", "again": "重新下载", "copy": "复制", "copied": "已复制。", "remove": "移除", "up": "上移", "down": "下移", "preview": "预览", "need_file": "请先选择文件。", "need_two": "请选择两个 PDF。", "need_more": "请至少选择两个 PDF。", "failed": "操作失败。文件可能已损坏。", "needs_unlock": "此 PDF 受保护。请先使用“解除 PDF 密码”。", "bad_ranges": "请检查页面范围，例如 1-3, 5, 8-。文件共 %s 页。", "bad_margins": "按此边距裁剪后页面将不剩任何内容。", "bad_chars": "此表单无法写入其中某些字符。", "wrong_password": "密码不正确。", "not_locked": "此 PDF 没有密码或限制。", "short_password": "请至少使用 4 个字符。", "plain_password": "请使用不带重音的英文字母、数字和符号，以便任何 PDF 阅读器都能打开。", "mismatch": "两次输入的密码不一致。", "smaller": "缩小了 %s：%s → %s。", "no_gain": "此文件已接近最小，因此没有下载任何内容。", "text_lost": "页面已保存为图片：文字无法再选中。", "limit_title": "网页版限制", "limit": "网页版一次最多处理 {files} 个文件、{pages} 页。需要更多？购买 J PDF，即可在 App Store 或 Microsoft Store（即将推出）的应用中解锁全部功能。", "limit_note": "一次最多 {files} 个文件、{pages} 页。需要更多请使用应用。", "ms_soon": "Microsoft Store · 即将推出", "no_gain_try": "此级别几乎无法缩小，因此没有下载。可以尝试“最大压缩”。", "no_text": "此 PDF 中没有可提取的文字（可能是扫描件）。图片文字识别功能在 J PDF 应用中。", "no_fields": "此 PDF 没有可填写的字段。你可以用“编辑 PDF”在上面书写。", "page": "第 %s 页", "same": "第 %s 页：没有可见差异", "differs": "第 %s 页：差异以红色显示", "only_one": "第 %s 页仅存在于其中一个文件", "report": "下载报告", "compare_done": "%s / %s 页存在差异。", "bad_image": "无法读取该图片。", "protect_note": "请妥善保存密码：无法找回。", "crop_note": "裁剪只是隐藏边距，内容仍保留在文件中。要彻底删除请使用“涂黑 PDF”。", "repair_note": "用仍可读取的页面重建文件。", "unlock_note": "需要能打开该文件的密码，不会进行破解。如果无需密码即可打开、只是限制打印或复制，请留空。", "compare_note": "第一个文件是旧版本，第二个是新版本。", "redacted": "已保存为图片，涂黑的内容无法恢复。", "blank": "空白页", "image": "图片", "box": "方框", "redact": "涂黑", "redact_hint": "拖动框选要去除的内容，下载后生效。", "image_hint": "现在点击要放置图片的位置。", "f_mode": "方式", "o_ranges": "按页面范围", "o_every": "每 N 页", "o_each": "每页一个文件", "f_ranges": "页面（如 1-3, 5, 8-）", "f_every": "每个文件页数", "f_turn": "旋转", "o_90": "向右 90°", "o_180": "180°", "o_270": "向左 90°", "f_level": "级别", "o_light": "轻度（最佳质量）", "o_medium": "推荐", "o_strong": "强力", "o_pictures": "最大压缩（页面变为图片）", "f_size": "页面大小", "o_fit": "与图片相同", "o_a4": "A4", "o_letter": "Letter", "f_margin": "边距", "o_0": "无", "o_24": "窄", "o_48": "宽", "f_look": "效果", "o_color": "彩色", "o_gray": "灰度", "o_bw": "黑白", "f_dpi": "质量", "o_96": "屏幕（96 dpi）", "o_150": "良好（150 dpi）", "o_300": "打印（300 dpi）", "f_format": "格式", "o_txt": "纯文本", "o_md": "Markdown", "f_text": "文字", "f_logo": "或图片（标志）", "f_style": "样式", "o_diagonal": "斜向", "o_straight": "水平", "o_mosaic": "平铺", "f_position": "位置", "o_top": "顶部", "o_middle": "居中", "o_bottom": "底部", "f_scale": "宽度（%）", "f_color": "颜色", "f_opacity": "不透明度（%）", "watermark_text": "草稿", "f_place": "位置", "o_bottom_center": "底部居中", "o_bottom_right": "右下角", "o_bottom_left": "左下角", "o_top_center": "顶部居中", "o_top_right": "右上角", "o_top_left": "左上角", "f_numbering": "样式", "o_n": "1", "o_n_of": "1 / 5", "o_page_n": "第 1 页", "o_page_of": "第 1 页，共 5 页", "fmt_page_n": "第 {n} 页", "fmt_page_of": "第 {n} 页，共 {total} 页", "f_start": "起始编号", "f_from": "从第几页开始", "f_top": "上（毫米）", "f_bottom": "下（毫米）", "f_left": "左（毫米）", "f_right": "右（毫米）", "f_flatten": "锁定填写内容（不可再编辑）", "f_password": "密码", "f_password2": "再次输入密码", "suffix": {"merge": "已合并", "split": "部分", "rotate": "已旋转", "compress": "已压缩", "repair": "已修复", "jpg2pdf": "图片", "scan": "扫描", "pdf2jpg": "页", "watermark": "水印", "numbers": "页码", "crop": "已裁剪", "protect": "已加密", "unlock": "已解锁", "forms": "已填写", "compare": "比较"}, "maxFiles": 4, "maxPages": 20}}</script>
+</body>
+</html>

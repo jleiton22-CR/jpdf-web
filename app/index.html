@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../app/lang.js?v=2" data-here="en" data-root="../" data-langs="es,en,de,fr,it,pt,zh,ja,ko,nl,nb,da"></script>
+<title>J PDF on the web: free PDF tools in your browser</title>
+<meta name="description" content="Free PDF tools in your browser: edit, sign, merge, split, compress, convert, protect, redact and more. Your files stay on your device.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jpdf.jglapps.com/app/">
+<link rel="alternate" hreflang="es" href="https://jpdf.jglapps.com/es/app/">
+<link rel="alternate" hreflang="en" href="https://jpdf.jglapps.com/app/">
+<link rel="alternate" hreflang="de" href="https://jpdf.jglapps.com/de/app/">
+<link rel="alternate" hreflang="fr" href="https://jpdf.jglapps.com/fr/app/">
+<link rel="alternate" hreflang="it" href="https://jpdf.jglapps.com/it/app/">
+<link rel="alternate" hreflang="pt-BR" href="https://jpdf.jglapps.com/pt/app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jpdf.jglapps.com/zh/app/">
+<link rel="alternate" hreflang="ja" href="https://jpdf.jglapps.com/ja/app/">
+<link rel="alternate" hreflang="ko" href="https://jpdf.jglapps.com/ko/app/">
+<link rel="alternate" hreflang="nl" href="https://jpdf.jglapps.com/nl/app/">
+<link rel="alternate" hreflang="nb" href="https://jpdf.jglapps.com/nb/app/">
+<link rel="alternate" hreflang="da" href="https://jpdf.jglapps.com/da/app/">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../app/app.css">
+</head>
+<body>
+<div id="app" data-tool="select">
+<header class="bar">
+<a class="brand" href="../"><img class="brand-icon" src="../img/icon.png" alt="" width="24" height="24"><span>J PDF</span></a>
+<button type="button" class="b" id="side-toggle">Pages</button>
+<button type="button" class="b" id="tools-btn">Tools</button>
+<span class="name" id="name"></span>
+<select class="lang" id="lang" aria-label="Language"><option value="es" lang="es">Español</option><option value="en" lang="en" selected>English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt-BR">Português</option><option value="zh" lang="zh-Hans">中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="nl" lang="nl">Nederlands</option><option value="nb" lang="nb">Norsk</option><option value="da" lang="da">Dansk</option></select>
+<a class="b get" href="https://apps.apple.com/app/id6843211185" rel="noopener">Get the app</a>
+<button type="button" class="b " id="open">Open</button>
+<button type="button" class="b primary" id="save">Download</button>
+</header>
+<div class="bar tools" role="toolbar">
+<button type="button" class="b" data-tool="select" aria-pressed="false">Move</button><button type="button" class="b" data-tool="hl" aria-pressed="false">Highlight</button><button type="button" class="b" data-tool="ink" aria-pressed="false">Draw</button><button type="button" class="b" data-tool="text" aria-pressed="false">Text</button><button type="button" class="b" data-tool="image" aria-pressed="false">Image</button><button type="button" class="b" data-tool="box" aria-pressed="false">Box</button><button type="button" class="b" data-tool="sign" aria-pressed="false">Sign</button><button type="button" class="b" data-tool="redact" aria-pressed="false">Redact</button><button type="button" class="b" data-tool="erase" aria-pressed="false">Erase</button>
+<span class="swatches" id="colors" hidden><button type="button" class="swatch" value="#1d1d1f" style="background:#1d1d1f" aria-label="Color 1" aria-pressed="true"></button><button type="button" class="swatch" value="#1f4fd8" style="background:#1f4fd8" aria-label="Color 2" aria-pressed="false"></button><button type="button" class="swatch" value="#d92d20" style="background:#d92d20" aria-label="Color 3" aria-pressed="false"></button><button type="button" class="swatch" value="#15803d" style="background:#15803d" aria-label="Color 4" aria-pressed="false"></button></span><span class="swatches" id="hl-colors" hidden><button type="button" class="swatch" value="#ffd60a" style="background:#ffd60a" aria-label="Color 1" aria-pressed="true"></button><button type="button" class="swatch" value="#86efac" style="background:#86efac" aria-label="Color 2" aria-pressed="false"></button><button type="button" class="swatch" value="#7dd3fc" style="background:#7dd3fc" aria-label="Color 3" aria-pressed="false"></button><button type="button" class="swatch" value="#f9a8d4" style="background:#f9a8d4" aria-label="Color 4" aria-pressed="false"></button></span>
+<span class="sep"></span>
+<button type="button" class="b " id="undo">Undo</button><button type="button" class="b " id="redo">Redo</button>
+<span class="sep"></span>
+<button type="button" class="b " id="add">Add PDF</button><button type="button" class="b" id="blank">Blank page</button>
+<span class="spacer"></span>
+<button type="button" class="b" id="zoom-out" aria-label="Zoom out">−</button>
+<button type="button" class="b" id="zoom-in" aria-label="Zoom in">+</button>
+</div>
+<div class="banner" id="banner" role="status" hidden></div>
+<div class="work">
+<aside class="side" id="side" aria-label="Pages">
+<div class="side-actions"><button type="button" class="b " id="rotate">Rotate</button><button type="button" class="b " id="delete">Delete</button><button type="button" class="b " id="up">Move up</button><button type="button" class="b " id="down">Move down</button><button type="button" class="b " id="extract">Extract selected</button></div>
+<ol class="thumbs" id="thumbs"></ol>
+</aside>
+<main class="viewer" id="viewer">
+<div class="empty">
+<img src="../img/icon.png" alt="" width="64" height="64">
+<h1>PDF tools in your browser</h1>
+<p>Edit, sign, merge, split, compress, convert, protect and more. Free, with no account. Up to 4 files and 20 pages at a time. For more, get the app.</p>
+<button type="button" class="btn" id="start">Open a PDF to edit</button>
+<a class="paypal" href="https://www.paypal.com/donate/?business=leiton%40live.com&amp;no_recurring=0&amp;item_name=J+PDF&amp;currency_code=USD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="#003087" d="M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z"/><path fill="#009cde" d="M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z"/></svg><span>Donate with PayPal</span></a>
+<p>or drop it anywhere on this page. Or pick a tool:</p>
+<p class="privacy">Your files are not uploaded. Everything happens in this browser tab.</p>
+<div class="hub"><section><h2>Organize</h2><div class="cards"><button type="button" class="card" data-open="merge"><b>Merge PDFs</b><span>Join several PDFs in the order you choose.</span></button><button type="button" class="card" data-open="split"><b>Split PDF</b><span>Cut a PDF into parts or take out page ranges.</span></button><button type="button" class="card" data-open="organize"><b>Organize pages</b><span>Reorder, rotate, delete and add blank pages.</span></button><button type="button" class="card" data-open="rotate"><b>Rotate PDF</b><span>Turn every page at once.</span></button></div></section><section><h2>Optimize</h2><div class="cards"><button type="button" class="card" data-open="compress"><b>Compress PDF</b><span>Make scans and photo PDFs lighter.</span></button><button type="button" class="card" data-open="repair"><b>Repair PDF</b><span>Rebuild a file that does not open well.</span></button></div></section><section><h2>Convert</h2><div class="cards"><button type="button" class="card" data-open="jpg2pdf"><b>Images to PDF</b><span>Turn JPG or PNG pictures into a PDF.</span></button><button type="button" class="card" data-open="scan"><b>Scan to PDF</b><span>Photograph paper with your camera.</span></button><button type="button" class="card" data-open="pdf2jpg"><b>PDF to JPG</b><span>Save every page as a picture.</span></button><button type="button" class="card" data-open="pdf2text"><b>PDF to text</b><span>Get the text as plain text or Markdown.</span></button></div></section><section><h2>Edit and sign</h2><div class="cards"><button type="button" class="card" data-open="edit"><b>Edit PDF</b><span>Text, images, highlights, drawings and boxes.</span></button><button type="button" class="card" data-open="sign"><b>Sign PDF</b><span>Draw your signature and place it.</span></button><button type="button" class="card" data-open="forms"><b>Fill a form</b><span>Complete the fields of a PDF form.</span></button><button type="button" class="card" data-open="watermark"><b>Watermark</b><span>Stamp text or a logo over the pages.</span></button><button type="button" class="card" data-open="numbers"><b>Page numbers</b><span>Number the pages where you want.</span></button><button type="button" class="card" data-open="crop"><b>Crop PDF</b><span>Trim the margins of the pages.</span></button></div></section><section><h2>Privacy and review</h2><div class="cards"><button type="button" class="card" data-open="protect"><b>Protect PDF</b><span>Add a password to open it.</span></button><button type="button" class="card" data-open="unlock"><b>Unlock PDF</b><span>Remove a password you know.</span></button><button type="button" class="card" data-open="redact"><b>Redact PDF</b><span>Black out information for good.</span></button><button type="button" class="card" data-open="compare"><b>Compare PDFs</b><span>Find what changed between two versions.</span></button></div></section></div>
+<p><a href="https://apps.apple.com/app/id6843211185" rel="noopener">J PDF is also an app for Mac, iPhone and iPad ›</a></p>
+</div>
+<div class="pages" id="pages"></div>
+</main>
+</div>
+</div>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="stamp-file" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="tool-file" hidden>
+<dialog id="tool" aria-labelledby="tool-title"><form method="dialog" novalidate>
+<h2 id="tool-title"></h2><p id="tool-desc"></p>
+<div><button type="button" class="b outline" id="tool-choose"></button></div>
+<p id="tool-current" hidden>Using the document that is open.</p>
+<ul id="tool-files"></ul>
+<div class="options"><div id="tool-fields"></div><div id="tool-preview"></div></div>
+<p id="tool-note" hidden></p>
+<p id="tool-status" role="status" hidden></p>
+<div id="tool-result"></div>
+<div class="row"><button class="b" value="close">Close</button><button class="b primary" id="tool-run" value="run">Apply</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="busy" id="busy" role="status" hidden>…</div>
+<dialog id="limit" aria-labelledby="limit-title"><form method="dialog">
+<h2 id="limit-title">Web version limit</h2>
+<p>The web version takes up to 4 files and 20 pages at a time. Want more? Buy J PDF and unlock every feature in the app from the App Store or the Microsoft Store (coming soon).</p>
+<div class="row"><button class="b" value="close">Close</button><span class="soon">Microsoft Store · Coming soon</span><a class="btn" href="https://apps.apple.com/app/id6843211185" target="_blank" rel="noopener noreferrer">App Store</a></div>
+</form></dialog>
+<dialog id="ask"><form method="dialog">
+<h2 id="ask-title"></h2><p id="ask-text"></p>
+<textarea id="ask-area" rows="3" aria-labelledby="ask-title"></textarea>
+<input type="password" id="ask-pass" autocomplete="off" aria-labelledby="ask-title">
+<div class="row"><button class="b" value="cancel" formnovalidate>Cancel</button><button class="b primary" id="ask-ok" value="ok">OK</button></div>
+</form></dialog>
+<dialog id="sig"><form method="dialog">
+<h2>Your signature</h2><p>Draw it with your finger or mouse, or choose a picture of it.</p>
+<canvas id="sig-pad" width="1000" height="400"></canvas>
+<label class="check"><input type="checkbox" id="sig-remember"> Remember it in this browser</label>
+<p>This is a picture of your signature, not a certificate-based digital signature.</p>
+<div class="row">
+<label class="b left">Choose picture<input type="file" id="sig-file" accept="image/png,image/jpeg" hidden></label>
+<button type="button" class="b" id="sig-forget" hidden>Forget saved</button>
+<button type="button" class="b" id="sig-clear">Clear</button>
+<button class="b" value="cancel">Cancel</button>
+<button class="b primary" id="sig-ok" value="ok">Use signature</button>
+</div>
+</form></dialog>
+<script src="../app/vendor/pdf-lib/pdf-lib.min.js"></script>
+<script type="module" src="../app/app.js"></script>
+<script type="application/json" id="strings">{"ok": "OK", "add": "Add", "remove": "Remove", "resize": "Resize", "signature": "Signature", "textTitle": "Text", "passTitle": "Password", "passText": "%s is protected.", "passWrong": "That password is not correct. Try again.", "cannotOpen": "Could not open %s. It may be damaged.", "onlyPdf": "Only PDF files can be opened.", "discardTitle": "Open another file?", "discardText": "Your changes to this one have not been downloaded.", "discard": "Discard changes", "readOnly": "This PDF is protected or could not be read for editing, so you can only view it here. If you know the password, use Tools › Unlock PDF.", "cannotMerge": "%s is protected. Use “Unlock PDF” first, then merge it.", "signedWarning": "This PDF is digitally signed. Downloading an edited copy makes that signature invalid.", "selectPage": "Select page %s", "goPage": "Go to page %s", "keepOne": "A PDF needs at least one page.", "tickFirst": "Tick the pages you want first.", "saved": "Your copy is ready. Your original file is unchanged.", "extracted": "Downloaded %s page(s) as a new PDF.", "saveFailed": "Could not create the PDF.", "suffixEdited": "edited", "suffixPages": "pages", "badImage": "That picture could not be read.", "placeSignature": "Now tap where the signature goes.", "tools": {"choose": "Choose file", "choose_many": "Add files", "take": "Take a photo", "use_current": "Using the document that is open.", "run": "Apply", "close": "Close", "working": "Working…", "progress": "Page %s of %s…", "done": "Done: %s (%s)", "again": "Download again", "copy": "Copy", "copied": "Copied.", "remove": "Remove", "up": "Move up", "down": "Move down", "preview": "Preview", "need_file": "Choose a file first.", "need_two": "Choose two PDFs.", "need_more": "Choose at least two PDFs.", "failed": "Could not do it. The file may be damaged.", "needs_unlock": "This PDF is protected. Use “Unlock PDF” first.", "bad_ranges": "Check the page ranges, for example 1-3, 5, 8-. The file has %s pages.", "bad_margins": "Those margins leave no page.", "bad_chars": "This form cannot write some of those characters.", "wrong_password": "That password is not correct.", "not_locked": "This PDF has no password or restrictions.", "short_password": "Use at least 4 characters.", "plain_password": "Use letters without accents, numbers and symbols, so every PDF reader can open it.", "mismatch": "The two passwords are different.", "smaller": "%s smaller: %s → %s.", "no_gain": "This file is already about as small as it can get, so nothing was downloaded.", "text_lost": "Pages were saved as pictures: the text can no longer be selected.", "limit_title": "Web version limit", "limit": "The web version takes up to {files} files and {pages} pages at a time. Want more? Buy J PDF and unlock every feature in the app from the App Store or the Microsoft Store (coming soon).", "limit_note": "Up to {files} files and {pages} pages at a time. For more, get the app.", "ms_soon": "Microsoft Store · Coming soon", "no_gain_try": "This level gains almost nothing, so nothing was downloaded. You can try “Maximum”.", "no_text": "This PDF has no text to take out (it may be a scan). Reading text from pictures is in the J PDF app.", "no_fields": "This PDF has no fillable fields. You can write on it with “Edit PDF”.", "page": "Page %s", "same": "Page %s: no visible differences", "differs": "Page %s: differences in red", "only_one": "Page %s exists only in one of the files", "report": "Download report", "compare_done": "%s of %s pages differ.", "bad_image": "That picture could not be read.", "protect_note": "Keep the password somewhere safe: it cannot be recovered.", "crop_note": "Cropping only hides the margins; the content stays inside the file. To remove it for good, use “Redact PDF”.", "repair_note": "Rebuilds the file from the pages that can still be read.", "unlock_note": "You need the password that opens the file. Nothing is guessed. If it opens without one and only limits printing or copying, leave it empty.", "compare_note": "The first file is the old version and the second the new one.", "redacted": "Saved as pictures, so what you blacked out cannot be recovered.", "blank": "Blank page", "image": "Image", "box": "Box", "redact": "Redact", "redact_hint": "Drag over what you want to remove. Download to apply it.", "image_hint": "Now tap where the picture goes.", "f_mode": "How", "o_ranges": "By page ranges", "o_every": "Every N pages", "o_each": "One file per page", "f_ranges": "Pages (e.g. 1-3, 5, 8-)", "f_every": "Pages per file", "f_turn": "Turn", "o_90": "90° right", "o_180": "180°", "o_270": "90° left", "f_level": "Level", "o_light": "Light (best quality)", "o_medium": "Recommended", "o_strong": "Strong", "o_pictures": "Maximum (pages become pictures)", "f_size": "Page size", "o_fit": "Same as the picture", "o_a4": "A4", "o_letter": "Letter", "f_margin": "Margin", "o_0": "None", "o_24": "Small", "o_48": "Large", "f_look": "Look", "o_color": "Color", "o_gray": "Gray", "o_bw": "Black and white", "f_dpi": "Quality", "o_96": "Screen (96 dpi)", "o_150": "Good (150 dpi)", "o_300": "Print (300 dpi)", "f_format": "Format", "o_txt": "Plain text", "o_md": "Markdown", "f_text": "Text", "f_logo": "Or a picture (logo)", "f_style": "Style", "o_diagonal": "Diagonal", "o_straight": "Straight", "o_mosaic": "Repeated", "f_position": "Position", "o_top": "Top", "o_middle": "Middle", "o_bottom": "Bottom", "f_scale": "Width (%)", "f_color": "Color", "f_opacity": "Opacity (%)", "watermark_text": "DRAFT", "f_place": "Position", "o_bottom_center": "Bottom center", "o_bottom_right": "Bottom right", "o_bottom_left": "Bottom left", "o_top_center": "Top center", "o_top_right": "Top right", "o_top_left": "Top left", "f_numbering": "Style", "o_n": "1", "o_n_of": "1 / 5", "o_page_n": "Page 1", "o_page_of": "Page 1 of 5", "fmt_page_n": "Page {n}", "fmt_page_of": "Page {n} of {total}", "f_start": "First number", "f_from": "Start on page", "f_top": "Top (mm)", "f_bottom": "Bottom (mm)", "f_left": "Left (mm)", "f_right": "Right (mm)", "f_flatten": "Lock the answers (no longer editable)", "f_password": "Password", "f_password2": "Repeat the password", "suffix": {"merge": "merged", "split": "part", "rotate": "rotated", "compress": "compressed", "repair": "repaired", "jpg2pdf": "images", "scan": "scan", "pdf2jpg": "page", "watermark": "watermarked", "numbers": "numbered", "crop": "cropped", "protect": "protected", "unlock": "unlocked", "forms": "filled", "compare": "comparison"}, "maxFiles": 4, "maxPages": 20}}</script>
+</body>
+</html>
