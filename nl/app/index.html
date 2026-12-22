@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../app/lang.js?v=2" data-here="nl" data-root="../../" data-langs="es,en,de,fr,it,pt,zh,ja,ko,nl,nb,da"></script>
+<title>J PDF op het web: gratis PDF-tools in je browser</title>
+<meta name="description" content="Gratis PDF-tools in je browser: bewerken, ondertekenen, samenvoegen, splitsen, comprimeren, converteren, beveiligen, zwartmaken en meer. Je bestanden blijven op je apparaat.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jpdf.jglapps.com/nl/app/">
+<link rel="alternate" hreflang="es" href="https://jpdf.jglapps.com/es/app/">
+<link rel="alternate" hreflang="en" href="https://jpdf.jglapps.com/app/">
+<link rel="alternate" hreflang="de" href="https://jpdf.jglapps.com/de/app/">
+<link rel="alternate" hreflang="fr" href="https://jpdf.jglapps.com/fr/app/">
+<link rel="alternate" hreflang="it" href="https://jpdf.jglapps.com/it/app/">
+<link rel="alternate" hreflang="pt-BR" href="https://jpdf.jglapps.com/pt/app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jpdf.jglapps.com/zh/app/">
+<link rel="alternate" hreflang="ja" href="https://jpdf.jglapps.com/ja/app/">
+<link rel="alternate" hreflang="ko" href="https://jpdf.jglapps.com/ko/app/">
+<link rel="alternate" hreflang="nl" href="https://jpdf.jglapps.com/nl/app/">
+<link rel="alternate" hreflang="nb" href="https://jpdf.jglapps.com/nb/app/">
+<link rel="alternate" hreflang="da" href="https://jpdf.jglapps.com/da/app/">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../app/app.css">
+</head>
+<body>
+<div id="app" data-tool="select">
+<header class="bar">
+<a class="brand" href="../../"><img class="brand-icon" src="../../img/icon.png" alt="" width="24" height="24"><span>J PDF</span></a>
+<button type="button" class="b" id="side-toggle">Pagina’s</button>
+<button type="button" class="b" id="tools-btn">Tools</button>
+<span class="name" id="name"></span>
+<select class="lang" id="lang" aria-label="Language"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pt" lang="pt-BR">Português</option><option value="zh" lang="zh-Hans">中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="nl" lang="nl" selected>Nederlands</option><option value="nb" lang="nb">Norsk</option><option value="da" lang="da">Dansk</option></select>
+<a class="b get" href="https://apps.apple.com/app/id6843211185" rel="noopener">Download de app</a>
+<button type="button" class="b " id="open">Openen</button>
+<button type="button" class="b primary" id="save">Download</button>
+</header>
+<div class="bar tools" role="toolbar">
+<button type="button" class="b" data-tool="select" aria-pressed="false">Verplaatsen</button><button type="button" class="b" data-tool="hl" aria-pressed="false">Markeren</button><button type="button" class="b" data-tool="ink" aria-pressed="false">Tekenen</button><button type="button" class="b" data-tool="text" aria-pressed="false">Tekst</button><button type="button" class="b" data-tool="image" aria-pressed="false">Afbeelding</button><button type="button" class="b" data-tool="box" aria-pressed="false">Kader</button><button type="button" class="b" data-tool="sign" aria-pressed="false">Ondertekenen</button><button type="button" class="b" data-tool="redact" aria-pressed="false">Zwartmaken</button><button type="button" class="b" data-tool="erase" aria-pressed="false">Gummen</button>
+<span class="swatches" id="colors" hidden><button type="button" class="swatch" value="#1d1d1f" style="background:#1d1d1f" aria-label="Kleur 1" aria-pressed="true"></button><button type="button" class="swatch" value="#1f4fd8" style="background:#1f4fd8" aria-label="Kleur 2" aria-pressed="false"></button><button type="button" class="swatch" value="#d92d20" style="background:#d92d20" aria-label="Kleur 3" aria-pressed="false"></button><button type="button" class="swatch" value="#15803d" style="background:#15803d" aria-label="Kleur 4" aria-pressed="false"></button></span><span class="swatches" id="hl-colors" hidden><button type="button" class="swatch" value="#ffd60a" style="background:#ffd60a" aria-label="Kleur 1" aria-pressed="true"></button><button type="button" class="swatch" value="#86efac" style="background:#86efac" aria-label="Kleur 2" aria-pressed="false"></button><button type="button" class="swatch" value="#7dd3fc" style="background:#7dd3fc" aria-label="Kleur 3" aria-pressed="false"></button><button type="button" class="swatch" value="#f9a8d4" style="background:#f9a8d4" aria-label="Kleur 4" aria-pressed="false"></button></span>
+<span class="sep"></span>
+<button type="button" class="b " id="undo">Ongedaan maken</button><button type="button" class="b " id="redo">Opnieuw</button>
+<span class="sep"></span>
+<button type="button" class="b " id="add">PDF toevoegen</button><button type="button" class="b" id="blank">Lege pagina</button>
+<span class="spacer"></span>
+<button type="button" class="b" id="zoom-out" aria-label="Uitzoomen">−</button>
+<button type="button" class="b" id="zoom-in" aria-label="Inzoomen">+</button>
+</div>
+<div class="banner" id="banner" role="status" hidden></div>
+<div class="work">
+<aside class="side" id="side" aria-label="Pagina’s">
+<div class="side-actions"><button type="button" class="b " id="rotate">Draaien</button><button type="button" class="b " id="delete">Verwijderen</button><button type="button" class="b " id="up">Omhoog</button><button type="button" class="b " id="down">Omlaag</button><button type="button" class="b " id="extract">Selectie uitnemen</button></div>
+<ol class="thumbs" id="thumbs"></ol>
+</aside>
+<main class="viewer" id="viewer">
+<div class="empty">
+<img src="../../img/icon.png" alt="" width="64" height="64">
+<h1>PDF-tools in je browser</h1>
+<p>Bewerk, onderteken, voeg samen, splits, comprimeer, converteer, beveilig en meer. Gratis en zonder account. Maximaal 4 bestanden en 20 pagina’s tegelijk. Voor meer is er de app.</p>
+<button type="button" class="btn" id="start">Open een PDF om te bewerken</button>
+<a class="paypal" href="https://www.paypal.com/donate/?business=leiton%40live.com&amp;no_recurring=0&amp;item_name=J+PDF&amp;currency_code=USD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="#003087" d="M111.4 295.9c-3.5 19.2-17.4 108.7-21.5 134-.3 1.8-1 2.5-3 2.5H12.3c-7.6 0-13.1-6.6-12.1-13.9L58.8 46.6c1.5-9.6 10.1-16.9 20-16.9 152.3 0 165.1-3.7 204 11.4 60.1 23.3 65.6 79.5 44 140.3-21.5 62.6-72.5 89.5-140.1 90.3-43.4.7-69.5-7-75.3 24.2z"/><path fill="#009cde" d="M357.1 152c-1.8-1.3-2.5-1.8-3 1.3-2 11.4-5.1 22.5-8.8 33.6-39.9 113.8-150.5 103.9-204.5 103.9-6.1 0-10.1 3.3-10.9 9.4-22.6 140.4-27.1 169.7-27.1 169.7-1 7.1 3.5 12.9 10.6 12.9h63.5c8.6 0 15.7-6.3 17.4-14.9.7-5.4-1.1 6.1 14.4-91.3 4.6-22 14.3-19.7 29.3-19.7 71 0 126.4-28.8 142.9-112.3 6.5-34.8 4.6-71.4-23.8-92.6z"/></svg><span>Doneren met PayPal</span></a>
+<p>of sleep hem ergens op de pagina. Of kies een tool:</p>
+<p class="privacy">Je bestanden worden niet geüpload. Alles gebeurt in dit tabblad.</p>
+<div class="hub"><section><h2>Ordenen</h2><div class="cards"><button type="button" class="card" data-open="merge"><b>PDF samenvoegen</b><span>Voeg meerdere PDF’s samen in jouw volgorde.</span></button><button type="button" class="card" data-open="split"><b>PDF splitsen</b><span>Knip een PDF in delen of haal paginabereiken eruit.</span></button><button type="button" class="card" data-open="organize"><b>Pagina’s ordenen</b><span>Herschikken, draaien, verwijderen en lege pagina’s toevoegen.</span></button><button type="button" class="card" data-open="rotate"><b>PDF draaien</b><span>Draai alle pagina’s tegelijk.</span></button></div></section><section><h2>Optimaliseren</h2><div class="cards"><button type="button" class="card" data-open="compress"><b>PDF comprimeren</b><span>Maak scans en PDF’s met foto’s kleiner.</span></button><button type="button" class="card" data-open="repair"><b>PDF repareren</b><span>Bouw een bestand opnieuw op dat slecht opent.</span></button></div></section><section><h2>Converteren</h2><div class="cards"><button type="button" class="card" data-open="jpg2pdf"><b>Afbeeldingen naar PDF</b><span>Maak van JPG- of PNG-foto’s een PDF.</span></button><button type="button" class="card" data-open="scan"><b>Scannen naar PDF</b><span>Fotografeer papier met je camera.</span></button><button type="button" class="card" data-open="pdf2jpg"><b>PDF naar JPG</b><span>Bewaar elke pagina als afbeelding.</span></button><button type="button" class="card" data-open="pdf2text"><b>PDF naar tekst</b><span>Haal de tekst eruit, gewoon of als Markdown.</span></button></div></section><section><h2>Bewerken en ondertekenen</h2><div class="cards"><button type="button" class="card" data-open="edit"><b>PDF bewerken</b><span>Tekst, afbeeldingen, markeringen, tekeningen en kaders.</span></button><button type="button" class="card" data-open="sign"><b>PDF ondertekenen</b><span>Teken je handtekening en plaats hem.</span></button><button type="button" class="card" data-open="forms"><b>Formulier invullen</b><span>Vul de velden van een PDF-formulier in.</span></button><button type="button" class="card" data-open="watermark"><b>Watermerk</b><span>Zet tekst of een logo over de pagina’s.</span></button><button type="button" class="card" data-open="numbers"><b>Paginanummers</b><span>Nummer de pagina’s waar je wilt.</span></button><button type="button" class="card" data-open="crop"><b>PDF bijsnijden</b><span>Snijd de marges weg.</span></button></div></section><section><h2>Privacy en controle</h2><div class="cards"><button type="button" class="card" data-open="protect"><b>PDF beveiligen</b><span>Vraag een wachtwoord bij het openen.</span></button><button type="button" class="card" data-open="unlock"><b>PDF ontgrendelen</b><span>Verwijder een wachtwoord dat je kent.</span></button><button type="button" class="card" data-open="redact"><b>PDF zwartmaken</b><span>Maak informatie voorgoed onleesbaar.</span></button><button type="button" class="card" data-open="compare"><b>PDF’s vergelijken</b><span>Ontdek wat er tussen twee versies veranderde.</span></button></div></section></div>
+<p><a href="https://apps.apple.com/app/id6843211185" rel="noopener">J PDF is er ook als app voor Mac, iPhone en iPad ›</a></p>
+</div>
+<div class="pages" id="pages"></div>
+</main>
+</div>
+</div>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="stamp-file" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="tool-file" hidden>
+<dialog id="tool" aria-labelledby="tool-title"><form method="dialog" novalidate>
+<h2 id="tool-title"></h2><p id="tool-desc"></p>
+<div><button type="button" class="b outline" id="tool-choose"></button></div>
+<p id="tool-current" hidden>Het geopende document wordt gebruikt.</p>
+<ul id="tool-files"></ul>
+<div class="options"><div id="tool-fields"></div><div id="tool-preview"></div></div>
+<p id="tool-note" hidden></p>
+<p id="tool-status" role="status" hidden></p>
+<div id="tool-result"></div>
+<div class="row"><button class="b" value="close">Sluiten</button><button class="b primary" id="tool-run" value="run">Toepassen</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="busy" id="busy" role="status" hidden>…</div>
+<dialog id="limit" aria-labelledby="limit-title"><form method="dialog">
+<h2 id="limit-title">Limiet van de webversie</h2>
+<p>De webversie verwerkt maximaal 4 bestanden en 20 pagina’s tegelijk. Meer nodig? Koop J PDF en ontgrendel alle functies in de app uit de App Store of de Microsoft Store.</p>
+<div class="row"><button class="b" value="close">Sluiten</button><a class="btn" href="https://apps.microsoft.com/detail/9PK9W3NFRX6F" target="_blank" rel="noopener noreferrer">Microsoft Store</a><a class="btn" href="https://apps.apple.com/app/id6843211185" target="_blank" rel="noopener noreferrer">App Store</a></div>
+</form></dialog>
+<dialog id="ask"><form method="dialog">
+<h2 id="ask-title"></h2><p id="ask-text"></p>
+<textarea id="ask-area" rows="3" aria-labelledby="ask-title"></textarea>
+<input type="password" id="ask-pass" autocomplete="off" aria-labelledby="ask-title">
+<div class="row"><button class="b" value="cancel" formnovalidate>Annuleren</button><button class="b primary" id="ask-ok" value="ok">OK</button></div>
+</form></dialog>
+<dialog id="sig"><form method="dialog">
+<h2>Je handtekening</h2><p>Teken met je vinger of muis, of kies er een foto van.</p>
+<canvas id="sig-pad" width="1000" height="400"></canvas>
+<label class="check"><input type="checkbox" id="sig-remember"> Onthouden in deze browser</label>
+<p>Dit is een afbeelding van je handtekening, geen digitale handtekening met certificaat.</p>
+<div class="row">
+<label class="b left">Afbeelding kiezen<input type="file" id="sig-file" accept="image/png,image/jpeg" hidden></label>
+<button type="button" class="b" id="sig-forget" hidden>Bewaarde vergeten</button>
+<button type="button" class="b" id="sig-clear">Wissen</button>
+<button class="b" value="cancel">Annuleren</button>
+<button class="b primary" id="sig-ok" value="ok">Handtekening gebruiken</button>
+</div>
+</form></dialog>
+<script src="../../app/vendor/pdf-lib/pdf-lib.min.js"></script>
+<script type="module" src="../../app/app.js"></script>
+<script type="application/json" id="strings">{"ok": "OK", "add": "Toevoegen", "remove": "Verwijderen", "resize": "Formaat wijzigen", "signature": "Handtekening", "textTitle": "Tekst", "passTitle": "Wachtwoord", "passText": "%s is beveiligd.", "passWrong": "Dat wachtwoord klopt niet. Probeer het opnieuw.", "cannotOpen": "%s kan niet worden geopend. Het bestand is mogelijk beschadigd.", "onlyPdf": "Alleen PDF-bestanden kunnen worden geopend.", "discardTitle": "Ander bestand openen?", "discardText": "Je wijzigingen in dit bestand zijn niet gedownload.", "discard": "Wijzigingen verwerpen", "readOnly": "Deze PDF is beveiligd of kan niet worden bewerkt, dus je kunt hem hier alleen bekijken. Ken je het wachtwoord, gebruik dan Tools › PDF ontgrendelen.", "cannotMerge": "%s is beveiligd. Gebruik eerst ‘PDF ontgrendelen’ en voeg hem dan samen.", "signedWarning": "Deze PDF is digitaal ondertekend. Een bewerkte kopie maakt de handtekening ongeldig.", "selectPage": "Pagina %s selecteren", "goPage": "Naar pagina %s", "keepOne": "Een PDF heeft minstens één pagina nodig.", "tickFirst": "Vink eerst de gewenste pagina’s aan.", "saved": "Je kopie is klaar. Het originele bestand is niet veranderd.", "extracted": "%s pagina(’s) als nieuwe PDF gedownload.", "saveFailed": "De PDF kon niet worden gemaakt.", "suffixEdited": "bewerkt", "suffixPages": "paginas", "badImage": "Die afbeelding kan niet worden gelezen.", "placeSignature": "Tik nu waar de handtekening moet komen.", "tools": {"choose": "Bestand kiezen", "choose_many": "Bestanden toevoegen", "take": "Foto maken", "use_current": "Het geopende document wordt gebruikt.", "run": "Toepassen", "close": "Sluiten", "working": "Bezig…", "progress": "Pagina %s van %s…", "done": "Klaar: %s (%s)", "again": "Nogmaals downloaden", "copy": "Kopiëren", "copied": "Gekopieerd.", "remove": "Verwijderen", "up": "Omhoog", "down": "Omlaag", "preview": "Voorbeeld", "need_file": "Kies eerst een bestand.", "need_two": "Kies twee PDF’s.", "need_more": "Kies minstens twee PDF’s.", "failed": "Dat is niet gelukt. Het bestand is mogelijk beschadigd.", "needs_unlock": "Deze PDF is beveiligd. Gebruik eerst ‘PDF ontgrendelen’.", "bad_ranges": "Controleer de paginabereiken, bijvoorbeeld 1-3, 5, 8-. Het bestand heeft %s pagina’s.", "bad_margins": "Met die marges blijft er geen pagina over.", "bad_chars": "Dit formulier kan sommige van die tekens niet schrijven.", "wrong_password": "Dat wachtwoord klopt niet.", "not_locked": "Deze PDF heeft geen wachtwoord of beperkingen.", "short_password": "Gebruik minstens 4 tekens.", "plain_password": "Gebruik letters zonder accenten, cijfers en symbolen, zodat elke PDF-lezer het kan openen.", "mismatch": "De twee wachtwoorden verschillen.", "smaller": "%s kleiner: %s → %s.", "no_gain": "Dit bestand is al bijna zo klein als kan, dus er is niets gedownload.", "text_lost": "De pagina’s zijn als afbeeldingen bewaard: de tekst is niet meer te selecteren.", "limit_title": "Limiet van de webversie", "limit": "De webversie verwerkt maximaal {files} bestanden en {pages} pagina’s tegelijk. Meer nodig? Koop J PDF en ontgrendel alle functies in de app uit de App Store of de Microsoft Store.", "limit_note": "Maximaal {files} bestanden en {pages} pagina’s tegelijk. Voor meer is er de app.", "ms_store": "Microsoft Store", "no_gain_try": "Dit niveau levert bijna niets op, dus er is niets gedownload. Probeer ‘Maximaal’.", "no_text": "Uit deze PDF is geen tekst te halen (misschien een scan). Tekst uit afbeeldingen lezen kan in de J PDF-app.", "no_fields": "Deze PDF heeft geen invulvelden. Je kunt erop schrijven met ‘PDF bewerken’.", "page": "Pagina %s", "same": "Pagina %s: geen zichtbare verschillen", "differs": "Pagina %s: verschillen in rood", "only_one": "Pagina %s staat maar in één van de bestanden", "report": "Rapport downloaden", "compare_done": "%s van %s pagina’s verschillen.", "bad_image": "Die afbeelding kan niet worden gelezen.", "protect_note": "Bewaar het wachtwoord goed: het is niet te herstellen.", "crop_note": "Bijsnijden verbergt alleen de marges; de inhoud blijft in het bestand. Gebruik ‘PDF zwartmaken’ om het echt te verwijderen.", "repair_note": "Bouwt het bestand opnieuw op uit de pagina’s die nog leesbaar zijn.", "unlock_note": "Je hebt het wachtwoord nodig dat het bestand opent. Er wordt niets geraden. Opent het zonder en beperkt het alleen printen of kopiëren, laat het dan leeg.", "compare_note": "Het eerste bestand is de oude versie en het tweede de nieuwe.", "redacted": "Als afbeeldingen bewaard, zodat het zwartgemaakte niet terug te halen is.", "blank": "Lege pagina", "image": "Afbeelding", "box": "Kader", "redact": "Zwartmaken", "redact_hint": "Sleep over wat je wilt verwijderen. Download om het toe te passen.", "image_hint": "Tik nu waar de afbeelding moet komen.", "f_mode": "Hoe", "o_ranges": "Op paginabereik", "o_every": "Elke N pagina’s", "o_each": "Eén bestand per pagina", "f_ranges": "Pagina’s (bijv. 1-3, 5, 8-)", "f_every": "Pagina’s per bestand", "f_turn": "Draaiing", "o_90": "90° naar rechts", "o_180": "180°", "o_270": "90° naar links", "f_level": "Niveau", "o_light": "Licht (beste kwaliteit)", "o_medium": "Aanbevolen", "o_strong": "Sterk", "o_pictures": "Maximaal (pagina’s worden afbeeldingen)", "f_size": "Paginaformaat", "o_fit": "Zoals de afbeelding", "o_a4": "A4", "o_letter": "Letter", "f_margin": "Marge", "o_0": "Geen", "o_24": "Klein", "o_48": "Groot", "f_look": "Weergave", "o_color": "Kleur", "o_gray": "Grijs", "o_bw": "Zwart-wit", "f_dpi": "Kwaliteit", "o_96": "Scherm (96 dpi)", "o_150": "Goed (150 dpi)", "o_300": "Afdruk (300 dpi)", "f_format": "Formaat", "o_txt": "Platte tekst", "o_md": "Markdown", "f_text": "Tekst", "f_logo": "Of een afbeelding (logo)", "f_style": "Stijl", "o_diagonal": "Diagonaal", "o_straight": "Recht", "o_mosaic": "Herhaald", "f_position": "Positie", "o_top": "Boven", "o_middle": "Midden", "o_bottom": "Onder", "f_scale": "Breedte (%)", "f_color": "Kleur", "f_opacity": "Dekking (%)", "watermark_text": "CONCEPT", "f_place": "Positie", "o_bottom_center": "Onder midden", "o_bottom_right": "Rechtsonder", "o_bottom_left": "Linksonder", "o_top_center": "Boven midden", "o_top_right": "Rechtsboven", "o_top_left": "Linksboven", "f_numbering": "Stijl", "o_n": "1", "o_n_of": "1 / 5", "o_page_n": "Pagina 1", "o_page_of": "Pagina 1 van 5", "fmt_page_n": "Pagina {n}", "fmt_page_of": "Pagina {n} van {total}", "f_start": "Eerste nummer", "f_from": "Vanaf pagina", "f_top": "Boven (mm)", "f_bottom": "Onder (mm)", "f_left": "Links (mm)", "f_right": "Rechts (mm)", "f_flatten": "Antwoorden vastzetten (niet meer te bewerken)", "f_password": "Wachtwoord", "f_password2": "Herhaal het wachtwoord", "suffix": {"merge": "samengevoegd", "split": "deel", "rotate": "gedraaid", "compress": "gecomprimeerd", "repair": "gerepareerd", "jpg2pdf": "afbeeldingen", "scan": "scan", "pdf2jpg": "pagina", "watermark": "watermerk", "numbers": "genummerd", "crop": "bijgesneden", "protect": "beveiligd", "unlock": "ontgrendeld", "forms": "ingevuld", "compare": "vergelijking"}, "maxFiles": 4, "maxPages": 20}}</script>
+</body>
+</html>

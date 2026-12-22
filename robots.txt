@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jpdf.jglapps.com/sitemap.xml
