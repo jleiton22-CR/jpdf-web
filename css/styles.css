@@ -464,9 +464,9 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-alt); pa
 
 /* ===== Apple-style look (2026-11): quiet blue, big type, full-width bands, soft rounded cards ===== */
 :root {
-  --accent: #0071e3;
-  --accent-2: #0071e3;
-  --warm: #0071e3;
+  --accent: #0066cc;
+  --accent-2: #0066cc;
+  --warm: #0066cc;
   --eyebrow: #1d1d1f;
   --bg-alt: #f5f5f7;
   --card: #f5f5f7;
@@ -679,3 +679,16 @@ a.paypal { display: inline-flex; align-items: center; gap: 10px; padding: 13px 3
 a.paypal:hover { background: #f2ba36; color: #111; text-decoration: none; }
 a.paypal:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 a.paypal svg { width: 18px; height: 24px; flex: none; }
+
+/* Teléfono: la primera columna queda fija y una sombra avisa que hay más columnas */
+@media (max-width: 760px) {
+  .table-wrap { --cell: var(--bg); background: linear-gradient(to left, var(--cell) 30%, transparent) 100% 0 / 40px 100% no-repeat local, radial-gradient(farthest-side at 100% 50%, rgba(128,128,128,0.45), transparent) 100% 0 / 16px 100% no-repeat scroll; }
+  .alt .table-wrap { --cell: var(--bg-alt); }
+  .table-wrap .compare tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cell); box-shadow: 1px 0 0 var(--line); }
+}
+
+/* Contraste AA: en modo oscuro el texto blanco va sobre un azul más profundo */
+@media (prefers-color-scheme: dark) {
+  .btn:not(.btn-ghost):not(.btn-donate):not(.btn-soon):not(.btn-paypal), .skip, .soon-badge, .ftab[aria-selected="true"], .thanks-steps li::before, .flow-n, .nav-js .nav.open .nav-links a.menu-only { background-color: #0071e3; color: #fff; }
+}
+@media (prefers-color-scheme: light) { .lang-toggle a, .lang-toggle span:not(.on) { color: #55555a; } }
